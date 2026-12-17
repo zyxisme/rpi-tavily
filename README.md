@@ -2,6 +2,8 @@
 
 A [Tavily](https://tavily.com/) web search extension for the [rpi](https://github.com/pi-rust/rpi-extension) Rust agent.
 
+Repository: <https://github.com/zyxisme/rpi-tavily>
+
 Registers one tool, `tavily_search`, that calls the Tavily Search API and returns ranked results with an optional synthesized answer, snippets and raw page content.
 
 ## Features
@@ -71,7 +73,10 @@ TAVILY_API_KEY=tvly-... cargo run --example smoke -- "rust async runtime"
 
 ```sh
 # Global install built from source
-rpi install --path . --scope global --force
+rpi install --path . --force
+
+# Install from GitHub (once a release with prebuilt archives exists)
+rpi install rpi-tavily --github zyxisme/rpi-tavily
 ```
 
 Or for quick reload during development:

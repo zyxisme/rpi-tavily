@@ -5,6 +5,7 @@ edition = "2021"
 rust-version = "1.88"
 license = "MIT"
 authors = ["zyxisme"]
+repository = "https://github.com/zyxisme/rpi-tavily"
 description = "Tavily web search tool for the rpi Rust agent"
 readme = "README.md"
 keywords = ["rpi", "tavily", "web", "search", "plugin"]
