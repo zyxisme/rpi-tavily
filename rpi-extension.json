@@ -1,0 +1,9 @@
+{
+  "name": "rpi-tavily",
+  "nameEn": "rpi-tavily",
+  "description": "使用 Tavily Search API 进行联网搜索的 rpi 扩展，返回排序结果、可选 AI 答案和正文内容。",
+  "descriptionEn": "Tavily web search tool for the rpi Rust agent, with ranked results, optional AI answer and raw page content.",
+  "version": "0.1.0",
+  "type": "extension",
+  "build": "source"
+}
