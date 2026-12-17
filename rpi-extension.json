@@ -5,5 +5,5 @@
   "descriptionEn": "Tavily web search tool for the rpi Rust agent, with ranked results, optional AI answer and raw page content.",
   "version": "0.1.0",
   "type": "extension",
-  "build": "source"
+  "license": "MIT"
 }
