@@ -53,23 +53,28 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
-      - name: Install musl toolchain
-        if: matrix.target == 'x86_64-unknown-linux-musl'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y musl-tools
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.target }}
       - name: Build library
+        if: matrix.target != 'x86_64-unknown-linux-musl'
         env:
           TARGET: ${{ matrix.target }}
         run: |
           export PATH="$HOME/.cargo/bin:$PATH"
-          if [ "$TARGET" = "x86_64-unknown-linux-musl" ]; then
-            export CC_x86_64_unknown_linux_musl=musl-gcc
-          fi
           cargo build --release --locked --lib --target "$TARGET"
+      - name: Build library (native musl container)
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: |
+          docker run --rm \
+            -v "$PWD:/workspace" -w /workspace \
+            -e RUSTFLAGS='-C target-feature=-crt-static' \
+            rust:alpine sh -ec '
+              apk add --no-cache bash build-base musl-dev pkgconf perl
+              cargo build --release --locked --lib
+              mkdir -p target/x86_64-unknown-linux-musl/release
+              cp target/release/librpi_tavily.so target/x86_64-unknown-linux-musl/release/
+            '
       - name: Package archive
         env:
           TARGET: ${{ matrix.target }}
